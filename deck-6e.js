@@ -1,0 +1,25 @@
+window.LESSON = {
+  label: "Capítulo 6",
+  title: "Los puntos cardinales y palabras adicionales",
+  cards: [
+    { es: "el norte", en: "north", cat: "Los puntos cardinales", pos: "noun" },
+    { es: "el sur", en: "south", cat: "Los puntos cardinales", pos: "noun" },
+    { es: "el este", en: "east", cat: "Los puntos cardinales", pos: "noun" },
+    { es: "el oeste", en: "west", cat: "Los puntos cardinales", pos: "noun" },
+    { es: "afuera", en: "outdoors (adverb)", cat: "Palabras adicionales", pos: "word" },
+    { es: "ahora mismo", en: "right now", cat: "Palabras adicionales", pos: "other" },
+    { es: "conmigo", en: "with me", cat: "Palabras adicionales", pos: "word" },
+    { es: "contigo", en: "with you (fam.)", cat: "Palabras adicionales", pos: "word" },
+    { es: "está bien", en: "it's fine, OK", cat: "Palabras adicionales", pos: "other" },
+    { es: "esta noche", en: "tonight", cat: "Palabras adicionales", pos: "other" },
+    { es: "estar bien", en: "to be comfortable (temperature)", cat: "Palabras adicionales", pos: "other" },
+    { es: "mí", en: "me (obj. of prep.)", cat: "Palabras adicionales", pos: "word" },
+    { es: "por", en: "because of; about", cat: "Palabras adicionales", pos: "word" },
+    { es: "sin embargo", en: "nevertheless", cat: "Palabras adicionales", pos: "other" },
+    { es: "tener (mucho) calor", en: "to be (very) warm, hot", cat: "Palabras adicionales", pos: "other" },
+    { es: "tener (mucho) frío", en: "to be (very) cold", cat: "Palabras adicionales", pos: "other" },
+    { es: "ti", en: "you (fam.) (obj. of prep.)", cat: "Palabras adicionales", pos: "word" },
+    { es: "todavía", en: "still", cat: "Palabras adicionales", pos: "word" },
+    { es: "pasar tiempo", en: "to spend time", cat: "Expresiones con verbos", pos: "other" },
+  ]
+};

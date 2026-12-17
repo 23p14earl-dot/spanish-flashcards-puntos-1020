@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#145A43"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>SPAN 1020 flashcards: Puntos de partida</title>
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#213a30;background:#eff5f1;line-height:1.5;font-size:16px}
+*{box-sizing:border-box}
+body{margin:0;background:#eff5f1}
+main{width:min(100%,660px);margin:0 auto;padding:16px 14px 36px}
+.banner{background:#145a43;color:white;border-radius:18px;padding:22px 22px 24px}
+.banner h1{font-size:clamp(25px,6vw,32px);line-height:1.2;margin:0 0 7px}
+.banner p{margin:0;color:#edf9f2;font-size:15px}
+.chapter{background:white;border:1px solid #c9dfd0;border-radius:18px;padding:16px 18px 18px;margin-top:16px}
+.chapter h2{font-size:19px;margin:0 0 10px;color:#145a43}
+.chapter ul{list-style:none;margin:0;padding:0}
+.chapter li+li{margin-top:9px}
+.chapter a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border:1px solid #5f8572;border-radius:11px;color:#124c36;font-weight:700;text-decoration:none;background:#fafcfb}
+.chapter a:hover{background:#e5f0ea}
+.chapter a:focus-visible{outline:3px solid #145a43;outline-offset:3px}
+.num{font-weight:400;font-size:14px;color:#446454;white-space:nowrap}
+.message{margin:17px 4px}
+.credits{font-size:13px;color:#4f6659;margin-top:22px;border-top:1px solid #c9dfd0;padding-top:12px}
+.credits h2{font-size:13px;margin:0 0 4px;color:#2f5040}
+.credits p{margin:0}
+</style>
+</head>
+<body>
+<main>
+<header class="banner">
+ <h1>SPAN 1020 flashcards</h1>
+ <p>For <span lang="es">Puntos de partida</span>. Choose a deck. Each one opens on its own page.</p>
+</header>
+<div id="chapters"></div>
+<p class="message" id="problem" role="alert" hidden></p>
+<section class="credits" aria-labelledby="credits-h">
+ <h2 id="credits-h">Credits</h2>
+ <p>Flashcards made by Steven Sheppard with ChatGPT and Claude, for UNT students using <span lang="es">Puntos de partida</span>.</p>
+</section>
+</main>
+<!-- list.js is written by the check script. Do not edit it by hand. -->
+<script src="list.js"></script>
+<script>
+(function(){
+ const decks=window.DECKS||[],box=document.getElementById('chapters');
+ if(!decks.length){const p=document.getElementById('problem');p.textContent='The list of decks could not be loaded. Please tell your instructor.';p.hidden=false;return;}
+ const el=(tag,text,lang)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(lang)e.lang=lang;return e;};
+ [...new Set(decks.map(d=>d.label))].forEach((label,i)=>{
+  const s=el('section');s.className='chapter';
+  const h=el('h2',label,'es');h.id='ch'+i;s.setAttribute('aria-labelledby',h.id);s.appendChild(h);
+  const ul=el('ul');
+  decks.filter(d=>d.label===label).forEach(d=>{
+   const li=el('li'),a=el('a');a.href='index.html?deck='+encodeURIComponent(d.id);
+   a.appendChild(el('span',d.title,'es'));
+   a.appendChild(document.createTextNode(' '));
+   const n=el('span',d.count+' cards');n.className='num';a.appendChild(n);
+   li.appendChild(a);ul.appendChild(li);
+  });
+  s.appendChild(ul);box.appendChild(s);
+ });
+})();
+</script>
+</body>
+</html>

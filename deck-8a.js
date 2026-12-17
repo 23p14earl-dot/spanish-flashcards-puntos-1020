@@ -1,0 +1,28 @@
+window.LESSON = {
+  label: "Capítulo 8",
+  title: "De viaje, de aduana a estación",
+  cards: [
+    { es: "la aduana", en: "customs (at a border)", cat: "De viaje", pos: "noun" },
+    { es: "el aeropuerto", en: "airport", cat: "De viaje", pos: "noun" },
+    { es: "el asiento", en: "seat", cat: "De viaje", pos: "noun" },
+    { es: "el/la asistente de vuelo", en: "flight attendant", cat: "De viaje", pos: "noun" },
+    { es: "el autobús", en: "bus", cat: "De viaje", pos: "noun" },
+    { es: "el avión", en: "airplane", cat: "De viaje", pos: "noun" },
+    { es: "el barco", en: "boat, ship", cat: "De viaje", pos: "noun" },
+    { es: "el billete", en: "ticket (Spain)", cat: "De viaje", pos: "noun" },
+    { es: "el boleto", en: "ticket (Latin America)", cat: "De viaje", pos: "noun" },
+    { es: "el billete/boleto de ida", en: "one-way ticket", cat: "De viaje", pos: "noun" },
+    { es: "el billete/boleto de ida y vuelta", en: "round-trip ticket", cat: "De viaje", pos: "noun" },
+    { es: "el billete/boleto electrónico", en: "e-ticket", cat: "De viaje", pos: "noun" },
+    { es: "la cola", en: "line (of people)", cat: "De viaje", pos: "noun" },
+    { es: "el control de seguridad", en: "security (check)", cat: "De viaje", pos: "noun" },
+    { es: "el crucero", en: "cruise (ship)", cat: "De viaje", pos: "noun" },
+    { es: "la demora", en: "delay", cat: "De viaje", pos: "noun" },
+    { es: "el destino", en: "destination", cat: "De viaje", pos: "noun" },
+    { es: "el equipaje", en: "baggage, luggage", cat: "De viaje", pos: "noun" },
+    { es: "la escala", en: "stop", cat: "De viaje", pos: "noun" },
+    { es: "la estación", en: "station", cat: "De viaje", pos: "noun" },
+    { es: "la estación de autobuses", en: "bus station", cat: "De viaje", pos: "noun" },
+    { es: "la estación de trenes", en: "train station", cat: "De viaje", pos: "noun" },
+  ]
+};

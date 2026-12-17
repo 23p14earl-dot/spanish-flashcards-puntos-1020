@@ -1,0 +1,25 @@
+window.LESSON = {
+  label: "Capítulo 8",
+  title: "Los verbos de viaje",
+  cards: [
+    { es: "anunciar", en: "to announce", cat: "Los verbos de viaje", pos: "verb" },
+    { es: "bajarse (de)", en: "to get down (from); to get off (of) (a vehicle)", cat: "Los verbos de viaje", pos: "verb" },
+    { es: "facturar el equipaje", en: "to check baggage", cat: "Los verbos de viaje", pos: "verb" },
+    { es: "fumar", en: "to smoke", cat: "Los verbos de viaje", pos: "verb" },
+    { es: "guardar (un puesto)", en: "to save (a place [in line])", cat: "Los verbos de viaje", pos: "verb" },
+    { es: "hacer cola", en: "to stand in line", cat: "Los verbos de viaje", pos: "verb" },
+    { es: "hacer escala/parada", en: "to make a stop", cat: "Los verbos de viaje", pos: "verb" },
+    { es: "hacer la(s) maleta(s)", en: "to pack one's suitcase(s)", cat: "Los verbos de viaje", pos: "verb" },
+    { es: "ir al extranjero", en: "to go abroad", cat: "Los verbos de viaje", pos: "verb" },
+    { es: "ir en autobús", en: "to go/travel by bus", cat: "Los verbos de viaje", pos: "verb" },
+    { es: "ir en avión", en: "to go/travel by plane", cat: "Los verbos de viaje", pos: "verb" },
+    { es: "ir en barco", en: "to go/travel by boat, ship", cat: "Los verbos de viaje", pos: "verb" },
+    { es: "ir en tren", en: "to go/travel by train", cat: "Los verbos de viaje", pos: "verb" },
+    { es: "pasar por la aduana", en: "to go/pass through customs", cat: "Los verbos de viaje", pos: "verb" },
+    { es: "pasar por el control de seguridad", en: "to go/pass through security (check)", cat: "Los verbos de viaje", pos: "verb" },
+    { es: "quejarse (de)", en: "to complain (about)", cat: "Los verbos de viaje", pos: "verb" },
+    { es: "subir (a)", en: "to go up; to get on (a vehicle)", cat: "Los verbos de viaje", pos: "verb" },
+    { es: "viajar", en: "to travel", cat: "Los verbos de viaje", pos: "verb" },
+    { es: "volar (vuelo) en avión", en: "to fly; to go by plane", cat: "Los verbos de viaje", pos: "verb" },
+  ]
+};

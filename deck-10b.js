@@ -1,0 +1,28 @@
+window.LESSON = {
+  label: "Capítulo 10",
+  title: "Los deportes",
+  cards: [
+    { es: "andar en bicicleta", en: "to ride a bicycle", cat: "Los deportes", pos: "verb" },
+    { es: "caminar", en: "to walk", cat: "Los deportes", pos: "verb" },
+    { es: "correr", en: "to run; to jog", cat: "Los deportes", pos: "verb" },
+    { es: "dar una caminata", en: "to hike", cat: "Los deportes", pos: "verb" },
+    { es: "esquiar (esquío)", en: "to ski", cat: "Los deportes", pos: "verb" },
+    { es: "hacer (el) yoga", en: "to do yoga", cat: "Los deportes", pos: "verb" },
+    { es: "montar a caballo", en: "to ride a horse", cat: "Los deportes", pos: "verb" },
+    { es: "patinar", en: "to skate", cat: "Los deportes", pos: "verb" },
+    { es: "surfear", en: "to surf", cat: "Los deportes", pos: "verb" },
+    { es: "el ciclismo", en: "bicycling", cat: "Los deportes", pos: "noun" },
+    { es: "el fútbol", en: "soccer", cat: "Los deportes", pos: "noun" },
+    { es: "el fútbol americano", en: "football", cat: "Los deportes", pos: "noun" },
+    { es: "la natación", en: "swimming", cat: "Los deportes", pos: "noun" },
+    { es: "el patinaje", en: "skating", cat: "Los deportes", pos: "noun" },
+    { es: "el deporte", en: "sport", cat: "Los deportes", pos: "noun" },
+    { es: "el basquetbol", en: "basketball", cat: "Los cognados", pos: "noun" },
+    { es: "el béisbol", en: "baseball", cat: "Los cognados", pos: "noun" },
+    { es: "el esquí", en: "skiing", cat: "Los cognados", pos: "noun" },
+    { es: "el golf", en: "golf", cat: "Los cognados", pos: "noun" },
+    { es: "el hockey", en: "hockey", cat: "Los cognados", pos: "noun" },
+    { es: "el tenis", en: "tennis", cat: "Los cognados", pos: "noun" },
+    { es: "el voleibol", en: "volleyball", cat: "Los cognados", pos: "noun" },
+  ]
+};

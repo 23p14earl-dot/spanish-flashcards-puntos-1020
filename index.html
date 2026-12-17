@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#145A43"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Spanish flashcards</title>
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#213a30;background:#eff5f1;line-height:1.5;font-size:16px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:#eff5f1}
+main{width:min(100%,660px);margin:0 auto;padding:16px 14px 36px}
+.banner{background:#145a43;color:white;border-radius:18px;padding:22px 22px 24px}
+.banner .kicker{color:#cce9d9;font-size:12px;letter-spacing:.085em;text-transform:uppercase;font-weight:700;margin:0 0 6px}
+.banner h1{font-size:clamp(25px,6vw,32px);line-height:1.2;font-weight:700;margin:0 0 7px;color:white}
+.banner p{margin:0;color:#edf9f2;font-size:15px}
+.instructions{margin:17px 4px 15px;color:#3e5c4b}
+.panel{background:white;border:1px solid #c9dfd0;border-radius:18px;padding:18px;box-shadow:0 3px 12px rgba(20,90,67,.06)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.field label{display:block;font-weight:700;font-size:13px;color:#2f5040;margin-bottom:5px}
+select{border:1px solid #5f8572;border-radius:10px;padding:11px 9px;font:inherit;font-size:14px;width:100%;color:#143c2c;background:#fff;min-height:44px}
+.progress-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:11px 2px 7px;font-size:13px;color:#446454;font-weight:700}
+.progress{height:7px;border-radius:99px;background:#e4eee8;overflow:hidden;margin-bottom:14px}
+.bar{height:100%;background:#1b7858;width:6%;transition:width .18s}
+/* One card only: no stacking, no overlap, no fixed answer-height */
+.study-card{background:#fafcfb;border:2px solid #b6d5c3;border-radius:15px;min-height:265px;display:flex;flex-direction:column;overflow:hidden}
+.card-top{padding:19px 17px 0}
+.card-kind{font-size:12px;color:#567565;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.flip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:transparent;color:#145a43;border:0;padding:17px 16px 14px;flex:1;min-height:155px;width:100%;font-family:inherit;cursor:pointer;touch-action:pan-y}
+.flip:focus-visible,.navbutton:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #145a43;outline-offset:3px;box-shadow:0 0 0 3px #ffffff}
+.prompt{font-size:clamp(24px,6vw,34px);line-height:1.25;text-align:center;font-weight:700;overflow-wrap:anywhere}
+.forms{display:grid;grid-template-columns:auto auto;gap:5px 16px;justify-content:center;font-size:19px;line-height:1.35;text-align:left}
+.forms[hidden]{display:none}
+.forms .tense{grid-column:1/-1;text-align:center;font-size:13px;font-weight:700;color:#446454}
+.forms .who{color:#446454;font-size:16px;align-self:center;text-align:right}
+.forms .who,.forms .form{white-space:nowrap}
+.forms .form{font-weight:700;color:#124c36}
+.study-card.has-forms{min-height:430px}
+.hint{background:#e4f0e8;color:#12503a;border:1px solid #b9d7c5;border-radius:9px;padding:9px 18px;font-size:15px;font-weight:700}
+.flip.revealed{background:#eef7f1}
+.card-actions{background:#fff;padding:11px 14px;border-top:1px solid #d7e7db}
+.card-actions .tip{font-size:12px;color:#537061;text-align:center;margin:0}
+.navigation{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.navbutton{border:1px solid #145a43;border-radius:11px;min-height:48px;background:white;color:#145a43;font:inherit;font-weight:700;cursor:pointer}
+.navbutton.primary{background:#145a43;color:#fff}
+.navbutton:disabled{opacity:.45;cursor:not-allowed}
+.foot{font-size:13px;color:#5a7064;text-align:center;padding-top:15px}
+.credits{font-size:13px;color:#4f6659;margin-top:18px;border-top:1px solid #c9dfd0;padding-top:12px}
+.credits h2{font-size:13px;margin:0 0 4px;color:#2f5040}
+.credits p{margin:0}
+.visually-hidden{position:absolute!important;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+@media(max-width:520px){.controls{grid-template-columns:1fr}}
+@media(max-width:380px){.forms{font-size:17px;gap:5px 10px}.forms .who{font-size:14px}main{padding:10px 9px 30px}.banner{padding:19px}.panel{padding:12px}.controls{gap:8px}.card-top{padding:16px 14px 0}.flip{padding:14px 11px}}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+.alldecks{margin:17px 4px 0}
+.alldecks a,#problem a{color:#145a43;font-weight:700;display:inline-block;padding:10px 0}
+</style>
+</head>
+<body>
+<main>
+<header class="banner">
+ <p class="kicker" id="kicker">Flashcards</p>
+ <h1 lang="es" id="lesson-title">Flashcards</h1>
+ <p id="summary">One card at a time</p>
+</header>
+<p class="instructions">Try to recall the answer before revealing it. Then move to the next card.</p>
+<p class="instructions" id="problem" role="alert" hidden></p>
+<section class="panel" aria-label="Spanish flashcard practice" id="panel" hidden>
+<div class="controls">
+ <div class="field"><label for="direction">Study direction</label><select id="direction"></select></div>
+ <div class="field"><label for="category">Cards</label><select id="category"></select></div>
+</div>
+<div class="progress-row"><span id="count"></span><span id="category-label"></span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="study-card" id="card">
+ <div class="card-top"><span class="card-kind" id="card-kind"></span></div>
+ <button type="button" class="flip" id="flip"><span class="prompt" id="prompt" lang="es"></span><span class="forms" id="forms" hidden></span><span class="hint" id="hint">Reveal answer</span></button>
+ <div class="card-actions"><p class="tip">Swipe left or right, or use Next / Previous</p></div>
+</div>
+<div class="navigation"><button type="button" id="prev" class="navbutton">← Previous</button><button type="button" id="next" class="navbutton primary">Next →</button></div>
+<div class="visually-hidden" role="status" aria-live="polite" id="status"></div>
+</section>
+<p class="alldecks"><a href="chapters.html">All chapters and decks</a></p>
+<p class="foot">Ungraded practice. Nothing is submitted or saved. On a keyboard: Space or Enter reveals the answer; arrow keys change cards.</p>
+<section class="credits" aria-labelledby="credits-h">
+ <h2 id="credits-h">Credits</h2>
+ <p>Flashcards made by Steven Sheppard with ChatGPT and Claude, for UNT students using <span lang="es">Puntos de partida</span>.</p>
+</section>
+</main>
+<script>
+/* One page serves every deck. The address chooses the deck:  .../?deck=3a  loads  deck-3a.js
+   With no ?deck= in the address, the student is sent to the list of chapters. */
+const $=id=>document.getElementById(id);
+const wanted=new URLSearchParams(location.search).get('deck');
+const deckId=/^[A-Za-z0-9_-]+$/.test(wanted||'')?wanted:null;
+/* The two sides of a card. "field" is the name used in cards.js, "label" is what students see above the card,
+   and "lang" tells a screen reader which voice to use. A deck with  type: "verbs"  uses the second set. */
+const SIDES={
+ vocab:[{field:'es',label:'Spanish',lang:'es'},{field:'en',label:'English',lang:'en'}],
+ verbs:[{field:'verb',label:'Verb and person',lang:'es'},{field:'form',label:'Verb form',lang:'es'}]
+};
+let sides=SIDES.vocab;
+/* A verb card carries  forms: [yo, tú, él, nosotros, ellos].  They appear on the back, whichever direction is chosen.
+   The deck's  tense: "Present tense"  is the heading above them. */
+/* A card may carry  persons: [...]  to label its forms differently, as gustar does (one thing / two or more things). */
+const PERSONS=['yo','tú','él/ella/Ud.','nosotros/as','ellos/ellas/Uds.'];
+let tense='';
+let cards=[];
+const state={list:[],index:0,shown:false};
+const direction=$('direction'),category=$('category');
+const flip=$('flip'),prompt=$('prompt'),hint=$('hint');
+function fail(){const p=$('problem');p.textContent='These flashcards could not be loaded. Check the link in your course, or tell your instructor.';p.hidden=false;}
+function start(){
+ const L=window.LESSON;
+ if(!L||!Array.isArray(L.cards)||!L.cards.length){fail();return;}
+ cards=L.cards;
+ sides=SIDES[L.type]||SIDES.vocab;
+ tense=L.tense||'';
+ [[0,1],[1,0]].forEach(([a,b])=>{const o=document.createElement('option');o.value=a;o.textContent=`${sides[a].label} → ${sides[b].label}`;direction.appendChild(o);});
+ document.title=`${L.label} Flashcards: ${L.title}`;
+ $('kicker').textContent=`${L.label} · Flashcards`;
+ $('lesson-title').textContent=L.title;
+ $('summary').textContent=`One card at a time · ${cards.length} cards`;
+ const cats=[...new Set(cards.map(c=>c.cat))];
+ const opt=(v,t)=>{const o=document.createElement('option');o.value=v;o.textContent=t;category.appendChild(o);};
+ opt('All',`All ${cards.length}`);
+ cats.forEach(c=>opt(c,`${c} (${cards.filter(x=>x.cat===c).length})`));
+ $('panel').hidden=false;
+ updateList();
+}
+function updateList(){
+ const cat=category.value;
+ state.list=cards.filter(c=>cat==='All'||c.cat===cat);
+ state.index=0;
+ render();
+}
+/* Puts one side of the current card on screen. The text, the visible label and the lang attribute
+   are always set together here, so they cannot disagree. */
+function showSide(){
+ const item=state.list[state.index];
+ const front=Number(direction.value);
+ const side=sides[state.shown?1-front:front];
+ prompt.textContent=item[side.field];
+ prompt.lang=side.lang;
+ $('card-kind').textContent=side.label;
+ $('card').classList.toggle('has-forms',!!item.forms);
+ const box=$('forms');box.textContent='';box.hidden=!(state.shown&&item.forms);
+ if(!box.hidden){
+  const add=(cls,text,lang)=>{const s=document.createElement('span');s.className=cls;s.lang=lang;s.textContent=text;box.append(s,' ');};
+  if(tense)add('tense',tense,'en');
+  item.forms.forEach((f,i)=>{add('who',(item.persons||PERSONS)[i],item.persons?'en':'es');add('form',f,'es');});
+ }
+ hint.textContent=state.shown?'Show front':'Reveal answer';
+ flip.classList.toggle('revealed',state.shown);
+}
+function render(){
+ const item=state.list[state.index];
+ state.shown=false;
+ showSide();
+ $('count').textContent=`Card ${state.index+1} of ${state.list.length}`;
+ $('category-label').textContent=item.cat;
+ $('bar').style.width=`${100*(state.index+1)/state.list.length}%`;
+ $('prev').disabled=state.index===0;
+ $('next').textContent=state.index===state.list.length-1?'Start again ↻':'Next →';
+ announce(`Card ${state.index+1} of ${state.list.length}. ${item.cat}. `,prompt.textContent,prompt.lang);
+}
+function reveal(){
+ state.shown=!state.shown;
+ showSide();
+ announce(state.shown?'Answer: ':'Card front: ',prompt.textContent,prompt.lang);
+ const forms=state.list[state.index].forms;
+ if(state.shown&&forms){const sp=document.createElement('span');sp.lang='es';sp.textContent='. '+forms.map((f,i)=>(state.list[state.index].persons||PERSONS)[i]+' '+f).join(', ');$('status').appendChild(sp);}
+}
+function announce(lead,text,lang){
+ const s=$('status');s.textContent=lead;
+ const sp=document.createElement('span');sp.lang=lang;sp.textContent=text;s.appendChild(sp);
+}
+function next(){state.index=(state.index+1)%state.list.length;render();}
+function previous(){if(state.index>0){state.index--;render();}}
+flip.addEventListener('click',reveal);
+$('prev').addEventListener('click',previous);
+$('next').addEventListener('click',next);
+direction.addEventListener('change',render);
+category.addEventListener('change',updateList);
+document.addEventListener('keydown',e=>{
+ if(!cards.length||['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName))return;
+ if(e.key==='ArrowRight'){e.preventDefault();next();}
+ if(e.key==='ArrowLeft'){e.preventDefault();previous();}
+});
+let touchStart=null;
+flip.addEventListener('touchstart',e=>{if(e.touches.length===1)touchStart={x:e.touches[0].clientX,y:e.touches[0].clientY};},{passive:true});
+flip.addEventListener('touchend',e=>{
+ if(!touchStart)return;
+ let dx=e.changedTouches[0].clientX-touchStart.x,dy=e.changedTouches[0].clientY-touchStart.y;
+ touchStart=null;
+ if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5){
+   e.preventDefault();if(dx<0)next();else previous();
+ }
+},{passive:false});
+if(wanted===null){location.replace('chapters.html');}
+else if(!deckId){fail();}
+else{
+ const loader=document.createElement('script');
+ loader.src=`deck-${deckId}.js`;loader.onload=start;loader.onerror=fail;
+ document.head.appendChild(loader);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+window.LESSON = {
+  label: "Capítulo 7",
+  title: "Las bebidas, las comidas y el restaurante",
+  cards: [
+    { es: "el agua (mineral)", en: "(mineral) water (feminine)", cat: "Las bebidas", pos: "noun" },
+    { es: "la cerveza", en: "beer", cat: "Las bebidas", pos: "noun" },
+    { es: "el jugo (de fruta)", en: "(fruit) juice", cat: "Las bebidas", pos: "noun" },
+    { es: "la leche", en: "milk", cat: "Las bebidas", pos: "noun" },
+    { es: "el refresco", en: "soft drink", cat: "Las bebidas", pos: "noun" },
+    { es: "el vino (blanco, tinto)", en: "(white, red) wine", cat: "Las bebidas", pos: "noun" },
+    { es: "el té", en: "tea", cat: "Las bebidas", pos: "noun" },
+    { es: "el almuerzo", en: "lunch", cat: "Las comidas", pos: "noun" },
+    { es: "la cena", en: "dinner, supper", cat: "Las comidas", pos: "noun" },
+    { es: "el desayuno", en: "breakfast", cat: "Las comidas", pos: "noun" },
+    { es: "la merienda", en: "snack", cat: "Las comidas", pos: "noun" },
+    { es: "la comida", en: "meal", cat: "Las comidas", pos: "noun" },
+    { es: "el/la camarero/a", en: "waiter/waitress", cat: "En un restaurante", pos: "noun" },
+    { es: "la cuenta", en: "check; bill", cat: "En un restaurante", pos: "noun" },
+    { es: "el plato", en: "plate; dish (food prepared in a particular way); course", cat: "En un restaurante", pos: "noun" },
+    { es: "el plato principal", en: "main course", cat: "En un restaurante", pos: "noun" },
+    { es: "el menú", en: "menu", cat: "En un restaurante", pos: "noun" },
+    { es: "¡Buen provecho!", en: "Bon appetit!", cat: "Palabras adicionales", pos: "other" },
+    { es: "estar a dieta", en: "to be on a diet", cat: "Palabras adicionales", pos: "other" },
+    { es: "tener (mucha) hambre", en: "to be (very) hungry", cat: "Palabras adicionales", pos: "other" },
+    { es: "tener (mucha) sed", en: "to be (very) thirsty", cat: "Palabras adicionales", pos: "other" },
+  ]
+};

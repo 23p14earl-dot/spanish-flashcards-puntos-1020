@@ -1,0 +1,26 @@
+window.LESSON = {
+  label: "Capítulo 6",
+  title: "Las comparaciones y las preposiciones",
+  cards: [
+    { es: "más/menos de + number", en: "more/fewer than + number", cat: "Las comparaciones", pos: "other" },
+    { es: "más/menos que", en: "more/less than", cat: "Las comparaciones", pos: "other" },
+    { es: "más/menos… que", en: "more/less (-er)… than", cat: "Las comparaciones", pos: "other" },
+    { es: "tan… como", en: "as… as", cat: "Las comparaciones", pos: "other" },
+    { es: "tanto como", en: "as much as", cat: "Las comparaciones", pos: "other" },
+    { es: "tanto/a/os/as… como", en: "as much/many… as", cat: "Las comparaciones", pos: "other" },
+    { es: "mayor(es) (que)", en: "older (than)", cat: "Las comparaciones", pos: "other" },
+    { es: "mejor(es) (que)", en: "better (than); best", cat: "Las comparaciones", pos: "other" },
+    { es: "menor(es) (que)", en: "younger (than)", cat: "Las comparaciones", pos: "other" },
+    { es: "peor(es) (que)", en: "worse (than)", cat: "Las comparaciones", pos: "other" },
+    { es: "a la derecha de", en: "to the right of", cat: "Las preposiciones", pos: "other" },
+    { es: "a la izquierda de", en: "to the left of", cat: "Las preposiciones", pos: "other" },
+    { es: "al lado de", en: "alongside of", cat: "Las preposiciones", pos: "other" },
+    { es: "cerca de", en: "close to", cat: "Las preposiciones", pos: "other" },
+    { es: "debajo de", en: "below", cat: "Las preposiciones", pos: "other" },
+    { es: "delante de", en: "in front of", cat: "Las preposiciones", pos: "other" },
+    { es: "detrás de", en: "behind", cat: "Las preposiciones", pos: "other" },
+    { es: "encima de", en: "on top of", cat: "Las preposiciones", pos: "other" },
+    { es: "entre", en: "between; among", cat: "Las preposiciones", pos: "word" },
+    { es: "lejos de", en: "far from", cat: "Las preposiciones", pos: "other" },
+  ]
+};
