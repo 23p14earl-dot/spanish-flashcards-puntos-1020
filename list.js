@@ -148,6 +148,118 @@ window.DECKS = [
     "id": "10v",
     "label": "Capítulo 10",
     "title": "Los verbos en el imperfecto",
-    "count": 9
+    "count": 19
+  },
+  {
+    "id": "g6a",
+    "type": "grammar",
+    "label": "Capítulo 6",
+    "title": "Estar + -ndo",
+    "count": 14
+  },
+  {
+    "id": "g6b",
+    "type": "grammar",
+    "label": "Capítulo 6",
+    "title": "Ser o estar",
+    "count": 19
+  },
+  {
+    "id": "g6c",
+    "type": "grammar",
+    "label": "Capítulo 6",
+    "title": "Las comparaciones",
+    "count": 17
+  },
+  {
+    "id": "g7a",
+    "type": "grammar",
+    "label": "Capítulo 7",
+    "title": "Saber y conocer",
+    "count": 17
+  },
+  {
+    "id": "g7b",
+    "type": "grammar",
+    "label": "Capítulo 7",
+    "title": "Los pronombres de objeto directo",
+    "count": 14
+  },
+  {
+    "id": "g7c",
+    "type": "grammar",
+    "label": "Capítulo 7",
+    "title": "Las palabras indefinidas y negativas",
+    "count": 13
+  },
+  {
+    "id": "g7d",
+    "type": "grammar",
+    "label": "Capítulo 7",
+    "title": "Los mandatos formales",
+    "count": 16
+  },
+  {
+    "id": "g8a",
+    "type": "grammar",
+    "label": "Capítulo 8",
+    "title": "Objeto indirecto, dar y decir",
+    "count": 13
+  },
+  {
+    "id": "g8b",
+    "type": "grammar",
+    "label": "Capítulo 8",
+    "title": "Gustar",
+    "count": 14
+  },
+  {
+    "id": "g8c",
+    "type": "grammar",
+    "label": "Capítulo 8",
+    "title": "El pretérito",
+    "count": 16
+  },
+  {
+    "id": "g9a",
+    "type": "grammar",
+    "label": "Capítulo 9",
+    "title": "Los pretéritos irregulares",
+    "count": 16
+  },
+  {
+    "id": "g9b",
+    "type": "grammar",
+    "label": "Capítulo 9",
+    "title": "El pretérito con cambio de raíz",
+    "count": 15
+  },
+  {
+    "id": "g9c",
+    "type": "grammar",
+    "label": "Capítulo 9",
+    "title": "Dos pronombres juntos",
+    "count": 12
+  },
+  {
+    "id": "g10a",
+    "type": "grammar",
+    "label": "Capítulo 10",
+    "title": "El imperfecto",
+    "count": 15
+  },
+  {
+    "id": "g10b",
+    "type": "grammar",
+    "label": "Capítulo 10",
+    "title": "Los superlativos",
+    "count": 11
+  },
+  {
+    "id": "g10c",
+    "type": "grammar",
+    "label": "Capítulo 10",
+    "title": "¿Qué? o ¿cuál?",
+    "count": 13
   }
 ];

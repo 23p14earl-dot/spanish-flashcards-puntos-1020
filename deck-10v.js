@@ -11,6 +11,16 @@ window.LESSON = {
     { es: "ir", en: "to go", cat: "Los verbos", pos: "verb", forms: ["iba", "ibas", "iba", "íbamos", "iban"] },
     { es: "ser", en: "to be", cat: "Los verbos", pos: "verb", forms: ["era", "eras", "era", "éramos", "eran"] },
     { es: "ver", en: "to see; to watch (a program, movie)", cat: "Los verbos", pos: "verb", forms: ["veía", "veías", "veía", "veíamos", "veían"] },
+    { es: "estar", en: "to be", cat: "Más verbos", pos: "verb", forms: ["estaba", "estabas", "estaba", "estábamos", "estaban"] },
+    { es: "tener", en: "to have", cat: "Más verbos", pos: "verb", forms: ["tenía", "tenías", "tenía", "teníamos", "tenían"] },
+    { es: "hacer", en: "to do; to make", cat: "Más verbos", pos: "verb", forms: ["hacía", "hacías", "hacía", "hacíamos", "hacían"] },
+    { es: "querer", en: "to want", cat: "Más verbos", pos: "verb", forms: ["quería", "querías", "quería", "queríamos", "querían"] },
+    { es: "poder", en: "to be able, can", cat: "Más verbos", pos: "verb", forms: ["podía", "podías", "podía", "podíamos", "podían"] },
+    { es: "jugar", en: "to play (a game; a sport)", cat: "Más verbos", pos: "verb", forms: ["jugaba", "jugabas", "jugaba", "jugábamos", "jugaban"] },
+    { es: "trabajar", en: "to work", cat: "Más verbos", pos: "verb", forms: ["trabajaba", "trabajabas", "trabajaba", "trabajábamos", "trabajaban"] },
+    { es: "estudiar", en: "to study", cat: "Más verbos", pos: "verb", forms: ["estudiaba", "estudiabas", "estudiaba", "estudiábamos", "estudiaban"] },
+    { es: "leer", en: "to read", cat: "Más verbos", pos: "verb", forms: ["leía", "leías", "leía", "leíamos", "leían"] },
+    { es: "salir", en: "to leave (a place); to go out", cat: "Más verbos", pos: "verb", forms: ["salía", "salías", "salía", "salíamos", "salían"] },
     { es: "había", en: "there was, there were, there used to be", cat: "El imperfecto de hay", pos: "other" },
   ]
 };

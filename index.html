@@ -37,6 +37,8 @@ select{border:1px solid #5f8572;border-radius:10px;padding:11px 9px;font:inherit
 .forms .who,.forms .form{white-space:nowrap}
 .forms .form{font-weight:700;color:#124c36}
 .study-card.has-forms{min-height:430px}
+.study-card.grammar .prompt{font-size:clamp(20px,5.2vw,26px);line-height:1.35}
+.blank{letter-spacing:.05em}
 .hint{background:#e4f0e8;color:#12503a;border:1px solid #b9d7c5;border-radius:9px;padding:9px 18px;font-size:15px;font-weight:700}
 .flip.revealed{background:#eef7f1}
 .card-actions{background:#fff;padding:11px 14px;border-top:1px solid #d7e7db}
@@ -98,8 +100,26 @@ const deckId=/^[A-Za-z0-9_-]+$/.test(wanted||'')?wanted:null;
    and "lang" tells a screen reader which voice to use. A deck with  type: "verbs"  uses the second set. */
 const SIDES={
  vocab:[{field:'es',label:'Spanish',lang:'es'},{field:'en',label:'English',lang:'en'}],
- verbs:[{field:'verb',label:'Verb and person',lang:'es'},{field:'form',label:'Verb form',lang:'es'}]
+ verbs:[{field:'verb',label:'Verb and person',lang:'es'},{field:'form',label:'Verb form',lang:'es'}],
+ grammar:[{field:'front',label:'Question',lang:'en'},{field:'back',label:'Answer',lang:'en'}]
 };
+/* Grammar decks (type: "grammar") are written in English with Spanish inside {curly braces}, so each part
+   gets the right lang attribute. Four or more underscores are a blank, which a screen reader reads as "blank".
+   Each card has  kind: "rule"  or  kind: "practice",  which is the label shown above its front. */
+let grammar=false;
+function fill(el,text,lang){
+ el.textContent='';el.lang=lang;const other=lang==='en'?'es':'en';
+ String(text).split(/(\{[^}]*\})/).forEach(part=>{
+  if(!part)return;let target=el;
+  if(part[0]==='{'){part=part.slice(1,-1);target=document.createElement('span');target.lang=other;el.appendChild(target);}
+  part.split(/(_{4,})/).forEach(bit=>{
+   if(!bit)return;
+   if(/^_{4,}$/.test(bit)){const b=document.createElement('span');b.className='blank';b.setAttribute('aria-hidden','true');b.textContent='_____';
+    const h=document.createElement('span');h.className='visually-hidden';h.lang='en';h.textContent=' blank ';target.append(b,h);}
+   else target.append(bit);
+  });
+ });
+}
 let sides=SIDES.vocab;
 /* A verb card carries  forms: [yo, tú, él, nosotros, ellos].  They appear on the back, whichever direction is chosen.
    The deck's  tense: "Present tense"  is the heading above them. */
@@ -116,7 +136,12 @@ function start(){
  if(!L||!Array.isArray(L.cards)||!L.cards.length){fail();return;}
  cards=L.cards;
  sides=SIDES[L.type]||SIDES.vocab;
+ /* A vocabulary deck may rename its two sides, as the alphabet does:  labels: ["Letter name", "Letter"].  Both sides are then Spanish. */
+ if(L.labels&&!L.type)sides=[{field:'es',label:L.labels[0],lang:'es'},{field:'en',label:L.labels[1],lang:'es'}];
  tense=L.tense||'';
+ grammar=L.type==='grammar';
+ $('card').classList.toggle('grammar',grammar);
+ if(grammar)direction.closest('.field').hidden=true;
  [[0,1],[1,0]].forEach(([a,b])=>{const o=document.createElement('option');o.value=a;o.textContent=`${sides[a].label} → ${sides[b].label}`;direction.appendChild(o);});
  document.title=`${L.label} Flashcards: ${L.title}`;
  $('kicker').textContent=`${L.label} · Flashcards`;
@@ -141,9 +166,8 @@ function showSide(){
  const item=state.list[state.index];
  const front=Number(direction.value);
  const side=sides[state.shown?1-front:front];
- prompt.textContent=item[side.field];
- prompt.lang=side.lang;
- $('card-kind').textContent=side.label;
+ fill(prompt,item[side.field],side.lang);
+ $('card-kind').textContent=grammar&&!state.shown?(item.kind==='rule'?'Rule':'Practice'):side.label;
  $('card').classList.toggle('has-forms',!!item.forms);
  const box=$('forms');box.textContent='';box.hidden=!(state.shown&&item.forms);
  if(!box.hidden){
@@ -163,18 +187,18 @@ function render(){
  $('bar').style.width=`${100*(state.index+1)/state.list.length}%`;
  $('prev').disabled=state.index===0;
  $('next').textContent=state.index===state.list.length-1?'Start again ↻':'Next →';
- announce(`Card ${state.index+1} of ${state.list.length}. ${item.cat}. `,prompt.textContent,prompt.lang);
+ announce(`Card ${state.index+1} of ${state.list.length}. ${item.cat}. `,prompt);
 }
 function reveal(){
  state.shown=!state.shown;
  showSide();
- announce(state.shown?'Answer: ':'Card front: ',prompt.textContent,prompt.lang);
+ announce(state.shown?'Answer: ':'Card front: ',prompt);
  const forms=state.list[state.index].forms;
  if(state.shown&&forms){const sp=document.createElement('span');sp.lang='es';sp.textContent='. '+forms.map((f,i)=>(state.list[state.index].persons||PERSONS)[i]+' '+f).join(', ');$('status').appendChild(sp);}
 }
-function announce(lead,text,lang){
+function announce(lead,el){
  const s=$('status');s.textContent=lead;
- const sp=document.createElement('span');sp.lang=lang;sp.textContent=text;s.appendChild(sp);
+ const sp=el.cloneNode(true);sp.removeAttribute('id');sp.removeAttribute('class');s.appendChild(sp);
 }
 function next(){state.index=(state.index+1)%state.list.length;render();}
 function previous(){if(state.index>0){state.index--;render();}}

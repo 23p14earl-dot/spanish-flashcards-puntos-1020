@@ -21,6 +21,7 @@ main{width:min(100%,660px);margin:0 auto;padding:16px 14px 36px}
 .chapter a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border:1px solid #5f8572;border-radius:11px;color:#124c36;font-weight:700;text-decoration:none;background:#fafcfb}
 .chapter a:hover{background:#e5f0ea}
 .chapter a:focus-visible{outline:3px solid #145a43;outline-offset:3px}
+.note{margin:0 0 10px;font-size:14px;color:#446454}
 .num{font-weight:400;font-size:14px;color:#446454;white-space:nowrap}
 .message{margin:17px 4px}
 .credits{font-size:13px;color:#4f6659;margin-top:22px;border-top:1px solid #c9dfd0;padding-top:12px}
@@ -48,11 +49,12 @@ main{width:min(100%,660px);margin:0 auto;padding:16px 14px 36px}
  const decks=window.DECKS||[],box=document.getElementById('chapters');
  if(!decks.length){const p=document.getElementById('problem');p.textContent='The list of decks could not be loaded. Please tell your instructor.';p.hidden=false;return;}
  const el=(tag,text,lang)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(lang)e.lang=lang;return e;};
- [...new Set(decks.map(d=>d.label))].forEach((label,i)=>{
+ const vocab=decks.filter(d=>d.type!=='grammar'),gram=decks.filter(d=>d.type==='grammar');
+ [...new Set(vocab.map(d=>d.label))].forEach((label,i)=>{
   const s=el('section');s.className='chapter';
   const h=el('h2',label,'es');h.id='ch'+i;s.setAttribute('aria-labelledby',h.id);s.appendChild(h);
   const ul=el('ul');
-  decks.filter(d=>d.label===label).forEach(d=>{
+  vocab.filter(d=>d.label===label).forEach(d=>{
    const li=el('li'),a=el('a');a.href='index.html?deck='+encodeURIComponent(d.id);
    a.appendChild(el('span',d.title,'es'));
    a.appendChild(document.createTextNode(' '));
@@ -61,6 +63,15 @@ main{width:min(100%,660px);margin:0 auto;padding:16px 14px 36px}
   });
   s.appendChild(ul);box.appendChild(s);
  });
+ if(gram.length){
+  const s=el('section');s.className='chapter';const h=el('h2','Grammar practice');h.id='gram';s.setAttribute('aria-labelledby','gram');s.appendChild(h);
+  const p=el('p','Rule cards first, then practice sentences with a blank.');p.className='note';s.appendChild(p);
+  const ul=el('ul');
+  gram.forEach(d=>{const li=el('li'),a=el('a');a.href='index.html?deck='+encodeURIComponent(d.id);
+   const t=el('span');t.appendChild(el('span',d.label+': ','es'));t.appendChild(el('span',d.title,'es'));a.appendChild(t);a.appendChild(document.createTextNode(' '));
+   const n=el('span',d.count+' cards');n.className='num';a.appendChild(n);li.appendChild(a);ul.appendChild(li);});
+  s.appendChild(ul);box.appendChild(s);
+ }
 })();
 </script>
 </body>
